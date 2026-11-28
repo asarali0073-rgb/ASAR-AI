@@ -30,6 +30,17 @@
       "expo-notifications"
     ],
     "backgroundColor": "#09090B",
-    "web": { "bundler": "metro", "output": "static" }
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "5147af4a-1687-40eb-953d-00dfe95b7579"
+      }
+    }
   }
 }

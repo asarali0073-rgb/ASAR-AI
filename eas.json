@@ -1,7 +1,11 @@
 {
   "build": {
     "development": { "developmentClient": true, "distribution": "internal" },
-    "preview": { "distribution": "internal", "android": { "buildType": "apk" } },
+    "preview": {
+      "distribution": "internal",
+      "env": { "EXPO_PUBLIC_API_URL": "https://backend-iota-jade-13.vercel.app" },
+      "android": { "buildType": "apk" }
+    },
     "production": { "autoIncrement": true }
   }
 }
