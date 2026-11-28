@@ -242,6 +242,3 @@ def run_agent(llm: LLM, message: str, snapshot: dict, history: list | None = Non
     out = build_graph(llm).invoke({"messages": messages, "snapshot": snapshot,
                                    "proposals": [], "steps": 0, "reply": ""})
     return {"reply": out["reply"], "proposals": out["proposals"]}
-
-
-\n

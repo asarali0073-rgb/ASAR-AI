@@ -157,5 +157,3 @@ def provider():
     name = os.environ.get("ASAR_LLM_PROVIDER", "gemini").strip().lower()
     display_names = {"gemini": "Gemini", "google": "Gemini", "openai": "OpenAI", "anthropic": "Anthropic", "claude": "Anthropic"}
     return {"provider": display_names.get(name, name.title())}
-
-\n
