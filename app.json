@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "ASAR-AI",
+    "slug": "asar-ai",
+    "scheme": "asarai",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.asar.ai"
+    },
+    "android": {
+      "package": "com.asar.ai",
+      "backgroundColor": "#09090B",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/adaptive-icon-mono.png",
+        "backgroundColor": "#121113"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#D6AD62"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 180,
+          "backgroundColor": "#09090B"
+        }
+      ],
+      "expo-font"
+    ],
+    "backgroundColor": "#09090B",
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png"
+  }
+}

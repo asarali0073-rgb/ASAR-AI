@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g transform="translate(512 512) scale(1) translate(-517 -497)"><defs>
+ <linearGradient id="l" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#FBE9BF"/><stop offset=".5" stop-color="#DDB56B"/><stop offset="1" stop-color="#A87C38"/></linearGradient>
+ <linearGradient id="r" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#C2964E"/><stop offset="1" stop-color="#6E4E22"/></linearGradient>
+ <linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B58742"/><stop offset=".45" stop-color="#FFF1CC"/><stop offset="1" stop-color="#D9AE62"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6430"/><stop offset="1" stop-color="#D0A258"/></linearGradient>
+ <radialGradient id="s" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFDF5"/><stop offset=".45" stop-color="#F8DD9F"/><stop offset="1" stop-color="#C08F45"/></radialGradient>
+ <mask id="back" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/>
+  <path d="M512 150 L196 850 M512 150 L828 850" stroke="#000" stroke-width="150" fill="none"/></mask>
+ <mask id="legs" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/>
+  <path d="M 140 618 A 372 112 0 0 0 884 618" transform="rotate(-16 512 618)" stroke="#000" stroke-width="84" fill="none"/></mask>
+ <mask id="bead" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><circle cx="870" cy="515" r="84" fill="#000"/></mask></defs>
+ <g mask="url(#bead)"><g mask="url(#back)"><path d="M 140 618 A 372 112 0 0 1 884 618" transform="rotate(-16 512 618)" stroke="url(#b)" stroke-width="38" fill="none"/></g>
+ <g mask="url(#legs)"><path d="M512 132 L512 330 L292 850 L168 850 L462 132 Z" fill="url(#l)"/><path d="M512 132 L562 132 L856 850 L732 850 L512 330 Z" fill="url(#r)"/></g>
+ <path d="M 140 618 A 372 112 0 0 0 884 618" transform="rotate(-16 512 618)" stroke="url(#f)" stroke-width="46" fill="none"/></g>
+ <circle cx="870" cy="515" r="60" fill="url(#s)"/></g></svg>
