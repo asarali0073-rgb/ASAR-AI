@@ -15,5 +15,6 @@
 - TypeScript check and web static export passed after task, project, note, schedule, attendance, and sharing changes; export includes all 14 static routes.
 - 2026-12-16: the full backend suite passes (16 tests), including the HTTP tests that stalled earlier. TypeScript, web export and the Android JS bundle pass. The redesigned UI was exercised in a browser; it has not been run on a physical phone.
 - Web static export passed after the recent web count-query fix.
+- 2026-12-17 (v2.0.0 release): backend suite 17 passed (added `/chat` body-limit test), `tsc --noEmit` clean, `expo export -p web` succeeded. Local export needed `--max-workers 1` because the dev machine hit a Node worker out-of-memory error with default workers.
 
 Do not mark a feature complete until its relevant tests/checks pass. Add tests for each new security boundary, provider adapter, migration, and user-visible local workflow.

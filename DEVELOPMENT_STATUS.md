@@ -1,6 +1,12 @@
 # Development status
 
-Updated 2026-12-16.
+Updated 2026-12-17 (v2.0.0).
+
+## v2.0.0
+
+- Released 2.0.0: combines the redesigned app with the Vercel/EAS deployment setup from the remote `main` history.
+- Added `/chat` request body size limit (256 KB) on the backend and the deployment environment documentation (`DEPLOY.md`, root `.env.example`, `ASAR_WEB_ORIGINS`).
+- Version bumped in `package.json`, `package-lock.json`, and `app.json` (EAS project linked).
 
 ## Working today
 

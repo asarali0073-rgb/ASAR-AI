@@ -12,6 +12,7 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
+from starlette.responses import JSONResponse
 
 from agent import Proposal, run_agent
 from providers import ProviderConfigError, configured_provider, provider_llm, provider_settings
@@ -26,6 +27,52 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
+CHAT_BODY_LIMIT = 256 * 1024
+
+
+class ChatBodyLimitMiddleware:
+    """Limit /chat request bytes without consuming/starving Starlette's request stream."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] != "POST" or scope["path"] != "/chat":
+            await self.app(scope, receive, send)
+            return
+
+        length = next((v for k, v in scope.get("headers", []) if k.lower() == b"content-length"), None)
+        if length:
+            try:
+                if int(length) > CHAT_BODY_LIMIT:
+                    response = JSONResponse(status_code=413, content={"detail": "Request body too large"})
+                    await response(scope, receive, send)
+                    return
+            except ValueError:
+                pass
+
+        received = 0
+
+        class BodyTooLarge(Exception):
+            pass
+
+        async def limited_receive():
+            nonlocal received
+            message = await receive()
+            if message["type"] == "http.request":
+                received += len(message.get("body", b""))
+                if received > CHAT_BODY_LIMIT:
+                    raise BodyTooLarge
+            return message
+
+        try:
+            await self.app(scope, limited_receive, send)
+        except BodyTooLarge:
+            response = JSONResponse(status_code=413, content={"detail": "Request body too large"})
+            await response(scope, receive, send)
+
+
+app.add_middleware(ChatBodyLimitMiddleware)
 bearer = HTTPBearer()
 
 

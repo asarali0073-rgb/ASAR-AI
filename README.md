@@ -1,4 +1,6 @@
-# ASAR-AI (V1)
+# ASAR-AI v2.0.0
+
+Live web app: https://asar-ai-gold.vercel.app
 
 **One-time setup:** `npm install`, then `py -3.13 -m pip install -r backend\requirements.txt`. Copy `backend/.env.example` to `backend/.env`; set `ASAR_LLM_PROVIDER` to `openai`, `gemini`, or `anthropic`, fill that provider's API key, and set a private `ASAR_API_TOKEN`. `ASAR_MODEL` is optional.
 **Run web and backend together:** from the project root, run `npm run dev`. Open the web address printed by Expo. In the app's **More** tab, paste the same API token you put in `backend/.env` and press **Save and check**.
@@ -18,3 +20,5 @@ Offline chat commands: `add task <title> [high|medium|low]`, `save note <text>`,
 Everything else goes to the agent, with up to 12 earlier assistant turns. Offline commands and their answers are never sent.
 
 **Logo:** `assets/logo.svg` is the source; the PNG icons in `assets/` are exported from it.
+
+**Deployment:** Vercel (web frontend + FastAPI backend) and EAS Android builds are described in `DEPLOY.md`. v2.0.0 combines the redesigned app with the Vercel/EAS deployment configuration from `main`.

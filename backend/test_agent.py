@@ -80,3 +80,9 @@ def test_rate_limit(monkeypatch):
     monkeypatch.setenv("ASAR_RATE_PER_MINUTE", "2")
     monkeypatch.setattr(main, "call_llm", lambda *_: text("ok"))
     assert [c.post("/chat", json={"message": "hi"}, headers=h).status_code for _ in range(3)] == [200, 200, 429]
+
+
+def test_oversized_chat_body_is_rejected(monkeypatch):
+    c, h = _client(monkeypatch)
+    r = c.post("/chat", content=b"x" * (main.CHAT_BODY_LIMIT + 1), headers={**h, "Content-Type": "application/json"})
+    assert r.status_code == 413

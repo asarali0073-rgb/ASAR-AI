@@ -34,6 +34,7 @@ Same authentication. Returns `{ "provider", "model", "configured" }` without cal
 ### Errors and limitations
 
 - `401`: absent/incorrect bearer token.
+- `413`: `/chat` request body larger than 256 KB.
 - `422`: invalid request shape/field bounds.
 - `429`: more than `ASAR_RATE_PER_MINUTE` messages in a minute (default 20, shared by all clients).
 - `503`: provider or API key not configured; `detail` says what to set.
